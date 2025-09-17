@@ -596,7 +596,7 @@ export default function OrbitalSimulation() {
   return (
     <div className="w-full h-screen flex flex-col">
       {/* Revised Header: monospace, 5 columns */}
-      <div className="bg-gray-600 text-white px-6 py-8 grid grid-cols-5 gap-10 items-start font-mono">
+      <div className="bg-gray-600 text-white px-6 py-8 grid grid-cols-6 gap-16 items-start font-mono">
         {/* Col 1: Buttons stacked vertically */}
         <div className="flex flex-col gap-3 justify-self-start">
           <button
@@ -611,6 +611,10 @@ export default function OrbitalSimulation() {
           >
             Reset
           </button>
+          <div className="text-sm text-gray-200 mt-1 leading-snug">
+            <div><span className="font-semibold">Camera:</span> mouse</div>
+            <div><span className="font-semibold">Thrust:</span> qweasd</div>
+          </div>
         </div>
 
         {/* Col 2: Spacer with specific width */}
@@ -661,7 +665,10 @@ export default function OrbitalSimulation() {
           </label>
         </div>
 
-        {/* Col 4: Data (Timer first) — no "Orbit Data" title */}
+        {/* Col 4: Spacer between sliders and data */}
+        <div className="w-12" />
+
+        {/* Col 5: Data (Timer first) — no "Orbit Data" title */}
         <div className="justify-self-stretch text-base space-y-1">
           <div className="text-2xl font-semibold mb-1">{formatTime(simulationTime)}</div>
           <div>a (km): {fmtKm(elements?.semiMajorAxis)}</div>
@@ -674,7 +681,7 @@ export default function OrbitalSimulation() {
           <div>Longitude (deg): {fmtNumDeg(lonDeg)}</div>
         </div>
 
-        {/* Col 5: Mercator projection canvas */}
+        {/* Col 6: Mercator projection canvas */}
         <div className="justify-self-end bg-gray-900 rounded p-2 w-[420px]">
           <canvas ref={groundCanvasRef} className="w-full h-24" />
         </div>
