@@ -596,7 +596,7 @@ export default function OrbitalSimulation() {
   return (
     <div className="w-full h-screen flex flex-col">
       {/* Revised Header: monospace, 5 columns */}
-      <div className="bg-gray-600 text-white px-6 py-8 grid grid-cols-6 gap-16 items-start font-mono">
+      <div className="bg-gray-600 text-white px-6 py-8 grid grid-cols-[auto_1rem_auto_0.5rem_minmax(360px,1fr)_auto] gap-8 items-start font-mono">
         {/* Col 1: Buttons stacked vertically */}
         <div className="flex flex-col gap-3 justify-self-start">
           <button
@@ -617,8 +617,8 @@ export default function OrbitalSimulation() {
           </div>
         </div>
 
-        {/* Col 2: Spacer with specific width */}
-        <div className="w-12" />
+        {/* Col 2: Narrow spacer */}
+        <div className="w-4" />
 
         {/* Col 3: Sliders stacked vertically, label left of slider */}
         <div className="flex flex-col gap-4 justify-self-center w-full max-w-xs ml-8">
@@ -652,7 +652,7 @@ export default function OrbitalSimulation() {
 
           {/* Trail Duration */}
           <label className="grid grid-cols-[auto,1fr] items-center gap-x-3 text-sm">
-            <span className="whitespace-nowrap">Trail (s)</span>
+            <span className="whitespace-nowrap">Trail</span>
             <input
               type="range"
               min="0"
@@ -665,8 +665,8 @@ export default function OrbitalSimulation() {
           </label>
         </div>
 
-        {/* Col 4: Spacer between sliders and data */}
-        <div className="w-12" />
+        {/* Col 4: Narrow spacer between sliders and data */}
+        <div className="w-2" />
 
         {/* Col 5: Data (Timer first) — no "Orbit Data" title */}
         <div className="justify-self-stretch text-base space-y-1">
